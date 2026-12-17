@@ -1,0 +1,95 @@
+{
+ "about": [
+  "Assistant, Computing Labs @ FAST NUCES CFD",
+  "Building Shorts Maker, a free tool for creators",
+  "Building biometric attendance for my university",
+  "Running GharZay (ecommerce) and NetSpeed24",
+  "Based in Pakistan, building in public"
+ ],
+ "links": [
+  [
+   "GitHub",
+   "GitHub",
+   "https://github.com/haroonhaider-code"
+  ],
+  [
+   "NetSpeed24",
+   "netspeed24.com",
+   "https://www.netspeed24.com/"
+  ],
+  [
+   "GharZay",
+   "gharzay.com",
+   "https://www.gharzay.com/"
+  ],
+  [
+   "Shorts Maker",
+   "Shorts Maker",
+   "https://github.com/haroonhaider-code/shorts-maker"
+  ]
+ ],
+ "location": "Pakistan",
+ "name": "Haroon Haider",
+ "name_lines": [
+  "HAROON",
+  "HAIDER"
+ ],
+ "projects": [
+  [
+   "Shorts Maker",
+   "Free desktop tool that finds hook moments",
+   "in long videos and cuts 9:16 Shorts.",
+   "Python"
+  ],
+  [
+   "Uni Attendance",
+   "Biometric attendance system for FAST NUCES",
+   "CFD. Multi-brand, local, on-premise.",
+   "PHP / Laravel"
+  ],
+  [
+   "NetSpeed24",
+   "Worldwide free internet speed test.",
+   "netspeed24.com",
+   "Web"
+  ],
+  [
+   "GharZay",
+   "Pakistan ecommerce store for kitchen,",
+   "home, tech and beauty products.",
+   "Shopify"
+  ]
+ ],
+ "role": "Assistant, Computing Labs @ FAST NUCES CFD",
+ "stack": [
+  [
+   "Languages",
+   [
+    "Python",
+    "PHP",
+    "JavaScript",
+    "HTML",
+    "CSS"
+   ]
+  ],
+  [
+   "Frameworks",
+   [
+    "Laravel",
+    "Blade"
+   ]
+  ],
+  [
+   "Tools",
+   [
+    "Git",
+    "GitHub Actions",
+    "Shopify",
+    "PostgreSQL",
+    "SQLite"
+   ]
+  ]
+ ],
+ "tagline": "I build tools people actually use.",
+ "username": "haroonhaider-code"
+}

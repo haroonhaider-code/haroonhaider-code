@@ -59,20 +59,24 @@ FONT = {  # 5x7 pixel letters
 }
 
 
+def fade(delay, dur=0.35):
+    total = delay + dur
+    return (f'<animate attributeName="opacity" values="0;0;1" '
+            f'keyTimes="0;{delay / total:.3f};1" dur="{total:.2f}s" '
+            f'begin="0s" fill="freeze"/>')
+
+
 def sq(x, y, s, fill, delay=0.0, rx=2):
     return (f'<rect x="{x:.1f}" y="{y:.1f}" width="{s:.1f}" height="{s:.1f}" '
-            f'rx="{rx}" fill="{fill}" opacity="0">'
-            f'<animate attributeName="opacity" from="0" to="1" dur="0.35s" '
-            f'begin="{delay:.2f}s" fill="freeze"/></rect>')
+            f'rx="{rx}" fill="{fill}">{fade(delay)}</rect>')
 
 
 def text(x, y, s, size, fill, font=SANS, weight="400", anchor="start",
          delay=0.0, spacing=None):
     ls = f' letter-spacing="{spacing}"' if spacing else ""
     return (f'<text x="{x:.1f}" y="{y:.1f}" font-family="{font}" font-size="{size}" '
-            f'font-weight="{weight}" fill="{fill}" text-anchor="{anchor}"{ls} opacity="0">'
-            f'{escape(s)}<animate attributeName="opacity" from="0" to="1" dur="0.5s" '
-            f'begin="{delay:.2f}s" fill="freeze"/></text>')
+            f'font-weight="{weight}" fill="{fill}" text-anchor="{anchor}"{ls}>'
+            f'{escape(s)}{fade(delay, 0.5)}</text>')
 
 
 def card(h, t, body, label=None):
@@ -139,9 +143,10 @@ def about_card(cfg, t):
     parts.append(
         f'<line x1="{x}" y1="{y0 - 6}" x2="{x}" y2="{y0 + line_len}" '
         f'stroke="{t["ramp"][2]}" stroke-width="2.5" stroke-dasharray="{line_len + 6}" '
-        f'stroke-dashoffset="{line_len + 6}">'
-        f'<animate attributeName="stroke-dashoffset" from="{line_len + 6}" to="0" '
-        f'dur="1.4s" begin="0.25s" fill="freeze"/></line>')
+        'stroke-dashoffset="0">'
+        f'<animate attributeName="stroke-dashoffset" '
+        f'values="{line_len + 6};{line_len + 6};0" keyTimes="0;0.15;1" '
+        f'dur="1.65s" begin="0s" fill="freeze"/></line>')
     for i, line in enumerate(cfg["about"]):
         y = y0 + i * dy
         parts.append(sq(x - 6, y - 12, 12, t["ramp"][4], 0.3 + i * 0.28, 3))
@@ -159,14 +164,13 @@ def stack_card(cfg, t):
             w = 30 + len(item) * 8.6
             d = 0.2 + gi * 0.3 + ii * 0.12
             parts.append(
-                f'<g opacity="0"><rect x="{x:.0f}" y="{y - 18}" width="{w:.0f}" height="34" '
+                f'<g><rect x="{x:.0f}" y="{y - 18}" width="{w:.0f}" height="34" '
                 f'rx="8" fill="{t["panel"]}" stroke="{t["border"]}"/>'
                 f'<rect x="{x + 11:.0f}" y="{y - 6}" width="10" height="10" rx="2.5" '
                 f'fill="{t["ramp"][4]}"/>'
                 f'<text x="{x + 29:.0f}" y="{y + 5}" font-family="{SANS}" font-size="14.5" '
                 f'fill="{t["text"]}">{escape(item)}</text>'
-                f'<animate attributeName="opacity" from="0" to="1" dur="0.4s" '
-                f'begin="{d:.2f}s" fill="freeze"/></g>')
+                f'{fade(d, 0.4)}</g>')
             x += w + 12
         y += 54
     return card(y + 8, t, "".join(parts), "STACK")
@@ -206,9 +210,8 @@ def stats_card(cfg, data, t):
             lvl = 2 + min(2, k * 3 // max(1, n))
             by = base_y - (k + 1) * 15
             parts.append(f'<rect x="{cx - 17}" y="{by}" width="34" height="12" rx="3" '
-                         f'fill="{t["ramp"][lvl]}" opacity="0">'
-                         f'<animate attributeName="opacity" from="0" to="1" dur="0.35s" '
-                         f'begin="{0.2 + i * 0.15 + k * 0.07:.2f}s" fill="freeze"/></rect>')
+                         f'fill="{t["ramp"][lvl]}">'
+                         f'{fade(0.2 + i * 0.15 + k * 0.07)}</rect>')
         parts.append(text(cx, base_y - n * 15 - 14, f"{val:,}", 24, t["text"],
                           MONO, "700", "middle", 0.35 + i * 0.15))
         parts.append(text(cx, base_y + 28, label, 14.5, t["text"], SANS, "600",
@@ -296,10 +299,9 @@ def projects_card(cfg, t):
         y = 64 + (i // 2) * 128
         d = 0.15 + i * 0.2
         parts.append(
-            f'<g opacity="0"><rect x="{x}" y="{y}" width="396" height="112" rx="12" '
+            f'<g><rect x="{x}" y="{y}" width="396" height="112" rx="12" '
             f'fill="{t["panel"]}" stroke="{t["border"]}"/>'
-            f'<animate attributeName="opacity" from="0" to="1" dur="0.45s" '
-            f'begin="{d:.2f}s" fill="freeze"/></g>')
+            f'{fade(d, 0.45)}</g>')
         for k in range(4):
             parts.append(sq(x + 20 + k * 17, y + 20, 12,
                             t["ramp"][4 - k] if k < 3 else t["ramp"][1],
@@ -322,13 +324,12 @@ def links_card(cfg, t):
             x = 36
         d = 0.15 + i * 0.15
         parts.append(
-            f'<g opacity="0"><rect x="{x:.0f}" y="64" width="{w:.0f}" height="42" rx="10" '
+            f'<g><rect x="{x:.0f}" y="64" width="{w:.0f}" height="42" rx="10" '
             f'fill="{t["panel"]}" stroke="{t["border"]}"/>'
             f'<rect x="{x + 14:.0f}" y="79" width="12" height="12" rx="3" fill="{t["ramp"][4]}"/>'
             f'<text x="{x + 36:.0f}" y="90" font-family="{MONO}" font-size="13.5" '
             f'fill="{t["text"]}">{escape(label)}</text>'
-            f'<animate attributeName="opacity" from="0" to="1" dur="0.4s" '
-            f'begin="{d:.2f}s" fill="freeze"/></g>')
+            f'{fade(d, 0.4)}</g>')
         x += w + 14
     return card(132, t, "".join(parts), "LINKS")
 

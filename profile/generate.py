@@ -107,18 +107,18 @@ def pixel_word(word, x, y, cell, t, base_delay=0.2):
 
 def header_card(cfg, face, t):
     parts = []
-    cell, step, fx, fy = 7.0, 8.2, 36, 30
+    n = len(face); step = 328 / n; cell = step * 0.86; fx, fy = 36, 30
     dark = t["bg"] == "#0a0a0b"
     def lvl_of(v):
         if v > 232: return 0            # plain background
         if dark:  # skin brightest, hair/beard darkest-but-visible
-            return 4 if v > 185 else 3 if v > 120 else 2 if v > 60 else 1
-        return 1 if v > 185 else 2 if v > 120 else 3 if v > 60 else 4
+            return 4 if v > 195 else 3 if v > 140 else 2 if v > 80 else 1
+        return 1 if v > 195 else 2 if v > 140 else 3 if v > 80 else 4
     for r, row in enumerate(face):
         for c, v in enumerate(row):
             lvl = lvl_of(v)
             parts.append(sq(fx + c * step, fy + r * step, cell, t["ramp"][lvl],
-                            0.05 + (r + c) * 0.012, 1.6))
+                            0.05 + (r + c) * 0.008, cell * 0.22))
     nx = 404
     parts.append(pixel_word(cfg["name_lines"][0], nx, 52, 10.5, t, 0.25))
     parts.append(pixel_word(cfg["name_lines"][1], nx, 152, 10.5, t, 0.55))
